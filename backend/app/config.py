@@ -27,6 +27,8 @@ CORS_ORIGINS = [
 # OCR settings
 TESSERACT_LANG = "ben"  # Bengali language code for Tesseract
 OCR_DPI = 300  # Target DPI for OCR preprocessing
+POPPLER_PATH = r"C:\Program Files\poppler-25.12.0\Library\bin"
+
 
 # TTS settings
 TTS_LANG = "bn"  # Bengali language code for gTTS

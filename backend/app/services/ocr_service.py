@@ -10,15 +10,16 @@ import pytesseract
 from pathlib import Path
 from PIL import Image, ImageEnhance, ImageOps
 import numpy as np
+import shutil
 from app.logging_config import get_logger
 from app.config import TESSERACT_LANG
 
 logger = get_logger(__name__)
-
+pytesseract.pytesseract.tesseract_cmd = r"C:\Program Files\Tesseract-OCR\tesseract.exe"
 # OCR Engine options
 OCR_ENGINE_EASYOCR = "easyocr"
 OCR_ENGINE_TESSERACT = "tesseract"
-DEFAULT_OCR_ENGINE = OCR_ENGINE_EASYOCR
+DEFAULT_OCR_ENGINE = OCR_ENGINE_TESSERACT
 
 # EasyOCR reader (lazy loaded)
 _easyocr_reader = None
@@ -193,3 +194,48 @@ def extract_text_from_pil_image(pil_image: Image.Image, engine: str = DEFAULT_OC
     except Exception as e:
         logger.error("OCR on PIL image failed: %s", str(e), exc_info=True)
         raise ValueError(f"OCR processing failed: {str(e)}")
+
+
+def check_poppler_installed():
+    """
+    Check if poppler is installed and in PATH.
+    Raises RuntimeError if not found.
+    """
+    if shutil.which("pdftoppm") is None:
+        logger.error("Poppler is not installed or not in PATH. Please install poppler-utils and ensure 'pdftoppm' is available.")
+        raise RuntimeError("Poppler is not installed or not in PATH. Please install poppler-utils and ensure 'pdftoppm' is available.")
+
+
+def extract_text_from_pdf(pdf_path: str, engine: str = DEFAULT_OCR_ENGINE) -> str:
+    """
+    Extract Bengali text from a scanned PDF file.
+    
+    Args:
+        pdf_path: Path to the PDF file
+        engine: OCR engine to use ('easyocr' or 'tesseract')
+        
+    Returns:
+        Extracted Bengali text
+        
+    Raises:
+        FileNotFoundError: If PDF file doesn't exist
+        RuntimeError: If poppler is not installed
+        ValueError: If OCR fails
+    """
+    path = Path(pdf_path)
+    if not path.exists():
+        logger.error("PDF file not found: %s", pdf_path)
+        raise FileNotFoundError(f"PDF file not found: {pdf_path}")
+
+    check_poppler_installed()
+
+    try:
+        from pdf2image import convert_from_path
+        images = convert_from_path(str(path))
+        text = ""
+        for pil_image in images:
+            text += extract_text_from_pil_image(pil_image, engine) + "\n"
+        return text.strip()
+    except Exception as e:
+        logger.error("Scanned PDF OCR failed: %s", str(e), exc_info=True)
+        raise ValueError(f"Scanned PDF OCR failed: {str(e)}")

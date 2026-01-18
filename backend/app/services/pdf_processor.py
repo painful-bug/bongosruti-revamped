@@ -11,6 +11,7 @@ from pdf2image import convert_from_path
 from PIL import Image
 from app.logging_config import get_logger
 from app.services.ocr_service import extract_text_from_pil_image
+from app.config import POPPLER_PATH
 
 logger = get_logger(__name__)
 
@@ -106,7 +107,7 @@ def extract_text_from_scanned_pdf(pdf_path: str, dpi: int = 300) -> str:
     try:
         # Convert PDF pages to images
         logger.debug("Converting PDF pages to images at %d DPI", dpi)
-        images = convert_from_path(pdf_path, dpi=dpi)
+        images = convert_from_path(pdf_path, dpi=dpi, poppler_path=POPPLER_PATH)
         
         logger.info("PDF has %d pages", len(images))
         

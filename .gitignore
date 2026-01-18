@@ -4,3 +4,5 @@ node_modules
 env
 static/audio/*
 স্বগতোক্তির মত মৃদু.pdf
+*.mp3
+*.wav
