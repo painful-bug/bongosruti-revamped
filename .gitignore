@@ -1,0 +1,6 @@
+__pycache__
+node_modules
+*pyc
+env
+static/audio/*
+স্বগতোক্তির মত মৃদু.pdf

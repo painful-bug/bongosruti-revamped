@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#1a1a2e" />
+    <meta name="description" content="BongoSruti - বাংলা OCR এবং TTS অ্যাপ্লিকেশন দৃষ্টি প্রতিবন্ধী ব্যবহারকারীদের জন্য" />
+    
+    <!-- Preconnect to Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    
+    <!-- Bengali Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Bengali:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <title>বঙ্গশ্রুতি - BongoSruti | বাংলা OCR ও TTS</title>
+    
+    <!-- Accessibility: Skip link styles -->
+    <style>
+        .skip-link {
+            position: absolute;
+            top: -40px;
+            left: 0;
+            background: #16213e;
+            color: #fff;
+            padding: 12px 24px;
+            z-index: 100;
+            font-size: 18px;
+            border-radius: 0 0 8px 0;
+            text-decoration: none;
+        }
+        .skip-link:focus {
+            top: 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Skip to main content link for keyboard users -->
+    <a href="#main-content" class="skip-link">
+        মূল বিষয়বস্তুতে যান (Skip to main content)
+    </a>
+    
+    <noscript>
+        <div style="padding: 20px; background: #ffcc00; color: #000; text-align: center; font-size: 18px;">
+            এই অ্যাপ্লিকেশনটি চালাতে JavaScript প্রয়োজন। অনুগ্রহ করে JavaScript সক্ষম করুন।
+            <br />
+            JavaScript is required to run this application. Please enable JavaScript.
+        </div>
+    </noscript>
+    
+    <div id="root"></div>
+    
+    <!-- ARIA Live Region for Announcements -->
+    <div 
+        id="announcer" 
+        role="status" 
+        aria-live="polite" 
+        aria-atomic="true"
+        style="position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden;"
+    ></div>
+</body>
+</html>
